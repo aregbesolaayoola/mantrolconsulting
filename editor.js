@@ -9,8 +9,8 @@ const groups = [
   ['On-site photos','#on-site-images .gallery a',true,gallery],
   ['Qualifications','.qualifications li',true,[text('Qualification','strong'),text('Issuer','span'),file('Certificate','a','href','.pdf')]],
   ['Profile paragraphs','.profile p',true,[text('Paragraph','')]],
-  ['Introduction','.intro',false,[text('Given names','h1','firstText'),text('Surname','h1 em'),text('Introduction','p'),text('Section label','.eyebrow')]],
-  ['Cover photograph','.hero figure',false,[file('Portrait','img','src','image/*'),text('Image description','img','alt')]],
+  ['Introduction','.intro',false,[text('Company name, first part','h1','firstText'),text('Company name, second part','h1 em'),text('Introduction','p'),text('Section label','.eyebrow')]],
+  ['Company logo','.hero figure',false,[file('Logo file','img','src','image/*'),text('Image description','img','alt')]],
   ['Contact links','#contact a',false,[text('Link label',''),text('Destination (mailto:, tel: or https://)','','href')]],
   ['Workbook','.workbook',false,[text('Title','h3'),file('Spreadsheet','a','href','.xlsx')]]
 ];
