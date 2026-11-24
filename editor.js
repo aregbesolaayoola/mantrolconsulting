@@ -4,16 +4,21 @@ const file = (label, selector, attr, accept) => ({label, selector, attr, accept}
 const gallery = [text('Caption','strong'), text('Image description','img','alt'), file('Image','img','src','image/*')];
 const groups = [
   ['Projects','.cards article',true,[text('Title','h3'),text('Description','p'),text('Category','.meta','firstText'),text('Document details','.meta span'),file('Preview image','img','src','image/*'),text('Image description','img','alt'),file('Drawing set','.line','href','.pdf')]],
-  ['Structural analysis and BIM','.studies details:nth-of-type(1) .gallery a',true,gallery],
-  ['CAD drawings','.studies details:nth-of-type(2) .gallery a',true,gallery],
-  ['On-site photos','#on-site-images .gallery a',true,gallery],
+  ['AutoCAD','#group-autocad .gallery a',true,gallery],
+  ['ETABS','#group-etabs .gallery > a',true,gallery],
+  ['IDEA StatiCa','#group-idea-statica .gallery a',true,gallery],
+  ['ProtaStructure','#group-protastructure .gallery a',true,gallery],
+  ['Revit','#group-revit .gallery a',true,gallery],
+  ['SAP2000','#group-sap2000 .gallery a',true,gallery],
+  ['STAAD.Pro','#group-staad .gallery a',true,gallery],
+  ['Tekla Structures','#group-tekla-structures .gallery a',true,gallery],
+  ['Reinforcement drawing sheets','#group-reinforcement-drawing-sheets .gallery a',true,gallery],
   ['Profile paragraphs','.profile p',true,[text('Paragraph','')]],
   ['Introduction','.intro',false,[text('Company name, first part','h1','firstText'),text('Company name, second part','h1 em'),text('Introduction','p'),text('Section label','.eyebrow')]],
   ['Company logo','.hero figure',false,[file('Logo file','img','src','image/*'),text('Image description','img','alt')]],
   ['Contact links','#contact a',false,[text('Link label',''),text('Destination (mailto:, tel: or https://)','','href')]],
   ['Workbook','.workbook',false,[text('Title','h3'),file('Spreadsheet','a','href','.xlsx')]]
 ];
-groups[1][1] = '.block.studies:not(#on-site-images) details:nth-of-type(1) .gallery a';
 let directory, indexFile, doc, savedSource, nodes, config;
 function option(label, value) { return new Option(label, value); }
 function target(node, field) { return field.selector ? node.querySelector(field.selector) : node; }
@@ -86,10 +91,16 @@ $('form').onsubmit=async event=>{
       else el.textContent=value;
       if(field.accept && clone.matches('.gallery a')) clone.setAttribute('href',value);
     }
-    if(clone.matches('article')){const sheet=clone.querySelector('.sheet');sheet.setAttribute('href',clone.querySelector('.line').getAttribute('href'));sheet.setAttribute('aria-label','View '+clone.querySelector('h3').textContent+' drawings');}
+    if(clone.matches('article')){const sheet=clone.querySelector('.sheet');sheet.setAttribute('href',clone.querySelector('.line').getAttribute('href'));clone.querySelector('.pdf-preview').src=sheet.getAttribute('href')+'#view=FitH';clone.querySelector('.pdf-preview').title=clone.querySelector('h3').textContent+' drawings';sheet.setAttribute('aria-label','View '+clone.querySelector('h3').textContent+' drawings');}
     if(clone.matches('li')) clone.querySelector('a').setAttribute('aria-label','View '+clone.querySelector('strong').textContent+' PDF');
     if(isNew) nodes.at(-1).after(clone); else original.replaceWith(clone);
-    if(clone.matches('.gallery a')){const count=clone.parentNode.children.length;clone.closest('details').querySelector('summary small').textContent=count+(config[0]==='On-site photos'?' photos':' views');}
+    if (clone.matches('.gallery a')) {
+      const gallery = clone.parentNode;
+      const images = gallery.querySelectorAll(':scope > a').length;
+      const videos = gallery.querySelectorAll('video').length;
+      gallery.closest('details').querySelector('summary small').textContent = images + (images === 1 ? ' image' : ' images') + (videos ? ' · ' + videos + ' video' : '');
+    }
+    if (clone.matches('article')) doc.querySelector('#projects summary small').textContent = doc.querySelectorAll('#projects article').length + ' drawing sets';
     const source='<!doctype html>\n'+doc.documentElement.outerHTML;
     await write(indexFile,source); savedSource=source; selectGroup(i); $('#status').textContent='Saved. Open index.html to preview, then upload the updated website folder.';
   } catch(e){if(savedSource){doc=new DOMParser().parseFromString(savedSource,'text/html'); selectGroup();} $('#status').textContent=e.message;}
