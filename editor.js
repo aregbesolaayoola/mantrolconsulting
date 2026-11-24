@@ -7,7 +7,6 @@ const groups = [
   ['Structural analysis and BIM','.studies details:nth-of-type(1) .gallery a',true,gallery],
   ['CAD drawings','.studies details:nth-of-type(2) .gallery a',true,gallery],
   ['On-site photos','#on-site-images .gallery a',true,gallery],
-  ['Qualifications','.qualifications li',true,[text('Qualification','strong'),text('Issuer','span'),file('Certificate','a','href','.pdf')]],
   ['Profile paragraphs','.profile p',true,[text('Paragraph','')]],
   ['Introduction','.intro',false,[text('Company name, first part','h1','firstText'),text('Company name, second part','h1 em'),text('Introduction','p'),text('Section label','.eyebrow')]],
   ['Company logo','.hero figure',false,[file('Logo file','img','src','image/*'),text('Image description','img','alt')]],
