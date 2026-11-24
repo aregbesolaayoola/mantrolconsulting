@@ -84,4 +84,30 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.heading, article, .studies h2, .profile').forEach(node => observer.observe(node));
 }
 
-</script><script src="photo-viewer.js"></script></body></html>
+</script><script src="photo-viewer.js"></script><script>
+  // Start the photo, model and CAD galleries closed.
+  document.querySelectorAll('.studies details').forEach(section => {
+    section.open = false;
+  });
+
+  // Group the project drawing sets under a clickable heading.
+  const projects = document.querySelector('#projects');
+  const cards = projects?.querySelector(':scope > .cards');
+  const heading = projects?.querySelector(':scope > .heading');
+
+  if (cards && heading) {
+    const section = document.createElement('details');
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
+    const count = document.createElement('small');
+
+    title.className = 'gallery-title';
+    title.style.color = 'var(--gold)';
+    title.textContent = 'Selected projects';
+    count.textContent = `${cards.querySelectorAll('article').length} drawing sets`;
+
+    summary.append(title, count);
+    heading.replaceWith(section);
+    section.append(summary, cards);
+  }
+</script></body></html>
