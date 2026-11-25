@@ -16,7 +16,7 @@ const groups = [
   ['Profile paragraphs','.profile p',true,[text('Paragraph','')]],
   ['Introduction','.intro',false,[text('Company name, first part','h1','firstText'),text('Company name, second part','h1 em'),text('Introduction','p'),text('Section label','.eyebrow')]],
   ['Company logo','.hero figure',false,[file('Logo file','img','src','image/*'),text('Image description','img','alt')]],
-  ['Contact links','#contact a',false,[text('Link label',''),text('Destination (mailto:, tel: or https://)','','href')]],
+  ['Contact links','#contact .social-links a',false,[text('Link label','','aria-label'),text('Destination (mailto:, tel: or https://)','','href')]],
   ['Workbook','.workbook',false,[text('Title','h3'),file('Spreadsheet','a','href','.xlsx')]]
 ];
 let directory, indexFile, doc, savedSource, nodes, config;
@@ -86,6 +86,7 @@ $('form').onsubmit=async event=>{
         await write(await assets.getFileHandle(name,{create:true}),upload); value='assets/'+name;
       }
       if(config[0]==='Contact links' && field.attr==='href' && !/^(mailto:|tel:|https:\/\/)/i.test(value)) throw Error('Enter a mailto:, tel: or https:// destination.');
+      if(config[0]==='Contact links' && field.attr==='aria-label') el.title=value;
       if(field.attr==='firstText') el.firstChild.textContent=value;
       else if(field.attr) el.setAttribute(field.attr,value);
       else el.textContent=value;
