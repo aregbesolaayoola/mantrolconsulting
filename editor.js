@@ -93,7 +93,6 @@ $('form').onsubmit=async event=>{
       if(field.accept && clone.matches('.gallery a')) clone.setAttribute('href',value);
     }
     if(clone.matches('article')){const sheet=clone.querySelector('.sheet');sheet.setAttribute('href',clone.querySelector('.line').getAttribute('href'));sheet.setAttribute('aria-label','View '+clone.querySelector('h3').textContent+' drawings');}
-    if(clone.matches('li')) clone.querySelector('a').setAttribute('aria-label','View '+clone.querySelector('strong').textContent+' PDF');
     if(isNew) nodes.at(-1).after(clone); else original.replaceWith(clone);
     if (clone.matches('.gallery a')) {
       const gallery = clone.parentNode;
